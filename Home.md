@@ -1,5 +1,6 @@
 Welcome to the OracleTest wiki!
 
+首先可以通过 oracle 提供的 Net Manager 工具来查看 sid 以及相应的端口号。
 
 如果sys密码忘记，先删除C:\app\oracle\product\12.1.0\dbhome_1\database目录下 pwdorcl.ora 文件，然后执行如下命令：
 
