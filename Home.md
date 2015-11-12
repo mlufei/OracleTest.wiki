@@ -43,7 +43,7 @@ sqlplus 操作oracle数据库
 
     grant dba, connect to tempSpace;
 
-导入dmp 文件：imp <用户>/<密码>@<主机名/IP>:<端口>/<sid名> file='<dmp文件目录>' full=y
+导入dmp 文件：imp <用户>/<密码>@<主机名/IP>:<端口>/<实际sid名> file='<导入dmp文件目录>' full=y
 
     imp tempSpace/tempSpace@localhost:1522/orcl2 file="D:\tools\pics\ddddd.dmp" full=y
 
