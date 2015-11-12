@@ -1,0 +1,53 @@
+Welcome to the OracleTest wiki!
+
+
+如果sys密码忘记，先删除C:\app\oracle\product\12.1.0\dbhome_1\database目录下 pwdorcl.ora 文件，然后执行如下命令：orapwd file=<目录>\pwdorcl.ora password=sys entries=10;
+比如：
+
+    orapwd file=C:\app\oracle\product\12.1.0\dbhome_1\database\pwdorcl.ora password=sys entries=10;
+
+sqlplus 操作oracle数据库
+
+    conn <用户名>/<密码> [as sysdba]
+
+比如：
+
+    conn sys/sys as sysdba
+
+先查看数据库文件一般放哪里 
+
+    select name from v$datafile;
+    NAME
+    --------------------------------------------------------------------------------
+    C:\APP\MLUFEI\ORADATA\ORCL2\SYSTEM01.DBF
+    C:\APP\MLUFEI\ORADATA\ORCL2\SYSAUX01.DBF
+    C:\APP\MLUFEI\ORADATA\ORCL2\UNDOTBS01.DBF
+    C:\APP\MLUFEI\ORADATA\ORCL2\USERS01.DBF
+    C:\APP\MLUFEI\ORADATA\ORCL2\EXAMPLE01.DBF
+
+这样表示 C:\APP\MLUFEI\ORADATA\ORCL2\ 目录下
+
+创建 表空间：create tablespace <表空间> datafile '<文件目录>.dbf' size <大小>;
+
+    create tablespace qbmbk datafile 'c:\app\mlufei\oradata\orcl2\QBMBK.dbf' size 20480m;
+
+开始创建用户：create user <用户> identified by <密码> default tablespace <表空间>;
+
+    create user qbmbk identified by qbmbk default tablespace qbmbk;
+
+添加权限：grant <权限>, connect to <用户>
+
+    grant dba, connect to qbmbk;
+
+导入dmp 文件：imp <user>/<passwd>@<host>:<port>/<sid> file='<path>' full=y
+
+    imp qbmbk/qbmbk@localhost:1522/orcl2 file="D:\tools\pics\QB_BDK_QGCKRY\QB_BDK_QGCKRY.dmp" full=y
+
+修改 oracle 用户密码：
+    
+    alter user user01 identified by usr01;
+
+oracle 里面默认密码如下：
+
+    system =====> 密码manager
+    sys    =====> 密码 change_on_install
