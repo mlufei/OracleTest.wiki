@@ -1,7 +1,10 @@
 Welcome to the OracleTest wiki!
 
 
-如果sys密码忘记，先删除C:\app\oracle\product\12.1.0\dbhome_1\database目录下 pwdorcl.ora 文件，然后执行如下命令：orapwd file=<目录>\pwdorcl.ora password=sys entries=10;
+如果sys密码忘记，先删除C:\app\oracle\product\12.1.0\dbhome_1\database目录下 pwdorcl.ora 文件，然后执行如下命令：
+
+    orapwd file=<目录>\pwdorcl.ora password=sys entries=10;
+
 比如：
 
     orapwd file=C:\app\oracle\product\12.1.0\dbhome_1\database\pwdorcl.ora password=sys entries=10;
