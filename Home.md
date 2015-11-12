@@ -32,19 +32,19 @@ sqlplus 操作oracle数据库
 
 创建 表空间：create tablespace <表空间> datafile '<文件目录>.dbf' size <大小>;
 
-    create tablespace qbmbk datafile 'c:\app\mlufei\oradata\orcl2\QBMBK.dbf' size 20480m;
+    create tablespace tempSpace datafile 'c:\app\mlufei\oradata\orcl2\tempSpace.dbf' size 20480m;
 
 开始创建用户：create user <用户> identified by <密码> default tablespace <表空间>;
 
-    create user qbmbk identified by qbmbk default tablespace qbmbk;
+    create user tempSpace identified by tempSpace default tablespace tempSpace;
 
 添加权限：grant <权限>, connect to <用户>
 
-    grant dba, connect to qbmbk;
+    grant dba, connect to tempSpace;
 
 导入dmp 文件：imp <user>/<passwd>@<host>:<port>/<sid> file='<path>' full=y
 
-    imp qbmbk/qbmbk@localhost:1522/orcl2 file="D:\tools\pics\QB_BDK_QGCKRY\QB_BDK_QGCKRY.dmp" full=y
+    imp tempSpace/tempSpace@localhost:1522/orcl2 file="D:\tools\pics\ddddd.dmp" full=y
 
 修改 oracle 用户密码：
     
